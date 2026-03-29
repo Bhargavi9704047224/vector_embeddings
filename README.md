@@ -1,90 +1,140 @@
-#  Word Embeddings using Word2Vec
+# 🧠 Text Representation using Word2Vec, Sentence Embeddings, and Doc2Vec
 
-## Overview
+## 📌 Overview
 
-This project demonstrates how natural language text can be converted into numerical vectors using the Word2Vec model. These vectors capture semantic meaning and relationships between words, enabling machines to understand and process human language.
+This project demonstrates different techniques to convert text into numerical vector representations. It covers three major approaches:
 
-##  Features
+* Word-level embeddings using Word2Vec
+* Sentence-level embeddings using averaging (Sent2Vec approach)
+* Document-level embeddings using Doc2Vec
 
-* Convert words into 300-dimensional vectors
-* Compute similarity between words
-* Find related words using pretrained embeddings
-* Perform vector arithmetic to understand relationships
-* Demonstrate semantic understanding of language
+The goal is to understand how machines interpret text at different levels and compare their effectiveness in semantic similarity tasks.
 
-## Technologies Used
+---
+
+## 🚀 Features
+
+* Generate word embeddings using pretrained Word2Vec
+* Create sentence embeddings by averaging word vectors
+* Train Doc2Vec model for document embeddings
+* Compute similarity between text inputs
+* Build a simple semantic search system
+* Compare performance of different embedding techniques
+
+---
+
+## 🛠️ Technologies Used
 
 * Python
 * Gensim
 * NumPy
 
+---
 
-##  Concepts Covered
+## 🧠 Concepts Covered
 
-### Word Embeddings
+### 🔹 1. Word Embeddings (Word2Vec)
 
-Each word is represented as a dense numerical vector. Words with similar meanings have similar vector representations.
+Each word is represented as a vector in high-dimensional space.
 
-### Semantic Similarity
+Example:
 
-We measure similarity between words using **cosine similarity**:
+* "king" → vector
+* "queen" → similar vector
 
-* High similarity → similar meaning
-* Low similarity → unrelated words
+✔ Captures word-level relationships
+❌ Cannot understand full sentence meaning
 
-###  Word Analogies
+---
 
-The model can solve relationships using vector arithmetic:
+### 🔹 2. Sentence Embeddings (Sent2Vec - Averaging Method)
 
-king - man + woman ≈ queen
+Sentence embeddings are created by averaging the vectors of individual words.
 
-### Vector Arithmetic
+Example:
+"I love AI" = average(word vectors)
 
-We analyze relationships such as:
+✔ Simple and fast
+❌ Loses word order and deep context
 
-* man vs woman
-* male vs female
+---
 
-By comparing vector differences and distances.
+### 🔹 3. Document Embeddings (Doc2Vec)
 
-## Example Code
+Doc2Vec generates a unique vector for each document.
 
-```python
-from gensim.models import KeyedVectors
+✔ Captures overall meaning of text
+✔ Better than averaging
+❌ Requires training
 
-model = KeyedVectors.load_word2vec_format('model.bin', binary=True)
+---
 
-# Similarity
-print(model.similarity('king', 'queen'))
+## ⚙️ Workflow
 
-# Most similar words
-print(model.most_similar('tower'))
+1. Load pretrained Word2Vec model
+2. Convert words into vectors
+3. Build sentence embeddings using averaging
+4. Train Doc2Vec model on dataset
+5. Convert query into vector
+6. Compute cosine similarity
+7. Retrieve most relevant text
 
-# Analogy
-print(model.most_similar(positive=['king','woman'], negative=['man']))
+---
 
-## Example Output
+## 📊 Example
 
-* Similarity("king", "queen") → High
-* Similarity("paper", "water") → Low
-* king - man + woman → queen
+### Input Query:
 
-##  Limitations
+Machine learning
 
-* Works only at word level
-* Cannot understand context (same word, different meanings)
-* Not suitable for complex sentence-level tasks
+### Output:
 
+Machine learning is powerful
 
-## Future Improvements
+---
 
-* Implement sentence embeddings
-* Build semantic search system
-* Use vector databases like FAISS
-* Develop real-world applications like resume analyzer
+## 🔍 Similarity Measurement
 
-##  Conclusion
+We use **cosine similarity** to compare vectors:
 
-This project provides a strong foundation in understanding how machines interpret language using embeddings. It is a key step toward building advanced AI systems such as chatbots, recommendation systems, and intelligent search engines.
+* Value close to 1 → highly similar
+* Value close to 0 → unrelated
+
+---
+
+## 📈 Comparison of Methods
+
+| Method         | Level    | Accuracy    | Context Understanding |
+| -------------- | -------- | ----------- | --------------------- |
+| Word2Vec       | Word     | Low         | ❌ No                  |
+| Sent2Vec (Avg) | Sentence | Medium      | ⚠️ Limited            |
+| Doc2Vec        | Document | Medium-High | ✅ Better              |
+
+---
+
+## ⚠️ Limitations
+
+* Word2Vec lacks context awareness
+* Sentence averaging ignores word order
+* Doc2Vec requires training and tuning
+* Not as powerful as transformer-based embeddings
+
+---
+
+## 🔮 Future Improvements
+
+* Use transformer-based sentence embeddings
+* Implement vector databases like FAISS
+* Build real-world applications such as:
+
+  * Resume analyzer
+  * Chatbot
+  * Document search system
+
+---
+
+## 🎯 Conclusion
+
+This project provides a comparative understanding of different embedding techniques and their role in natural language processing. It forms a strong foundation for building advanced AI systems like semantic search engines and intelligent assistants.
 
 ---
